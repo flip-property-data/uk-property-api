@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.flipproperty/flip-property",
+  "title": "Flip Property Data",
+  "description": "UK homes for sale, to rent and at auction, direct from the agents, and UK home records.",
+  "version": "6.0.0",
+  "websiteUrl": "https://flipproperty.uk",
+  "icons": [
+    { "src": "https://flipproperty.uk/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://flipproperty.uk/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "repository": { "url": "https://github.com/flip-property-data/uk-property-api", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://api.flipproperty.uk/mcp" }]
+}

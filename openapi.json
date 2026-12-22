@@ -1,0 +1,3044 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flip Property Data",
+    "version": "6.0.0",
+    "description": "Flip gives UK property data as rows of two tables, refreshed daily. The listings are homes for sale, to rent and at auction, directly from the estate agents and auctioneers. A home record gives the address of a home, its UPRN, council, council tax band and yearly charge, energy rating and sales. Each change makes a new version of a row. A row costs 1 credit, which is £0.001, or less with a larger top-up. A count costs 1 credit, an answer with no row costs 1 credit, and a problem costs nothing. The same call sent again is charged again. Each answer gives its `answer_id`, the credits that it cost and the credits in the wallet. An MCP client gets the same rows from the MCP server at `https://api.flipproperty.uk/mcp`."
+  },
+  "servers": [
+    {
+      "url": "https://api.flipproperty.uk"
+    }
+  ],
+  "security": [
+    {
+      "key": []
+    }
+  ],
+  "paths": {
+    "/v1/listings": {
+      "get": {
+        "operationId": "list_listings",
+        "summary": "Listings",
+        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. With no `status`, the listings of each status come, `gone` included. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "description": "A postcode district, or a postcode area for each of its districts: `M14`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,2}([0-9][0-9A-Za-z]?)?$"
+            },
+            "example": "M14"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "The type of listing: `rent`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sale",
+                "rent",
+                "auction"
+              ]
+            },
+            "example": "rent"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "The status of the listing: `for_sale`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "for_sale",
+                "under_offer",
+                "sold_stc",
+                "sold",
+                "to_let",
+                "let_agreed",
+                "let",
+                "gone"
+              ]
+            },
+            "example": "for_sale"
+          },
+          {
+            "name": "property_type",
+            "in": "query",
+            "required": false,
+            "description": "The type of property: `terraced`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "flat",
+                "detached",
+                "semi_detached",
+                "terraced",
+                "bungalow",
+                "other"
+              ]
+            },
+            "example": "terraced"
+          },
+          {
+            "name": "bedrooms_min",
+            "in": "query",
+            "required": false,
+            "description": "The fewest bedrooms: `3`.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "example": 3
+          },
+          {
+            "name": "bedrooms_max",
+            "in": "query",
+            "required": false,
+            "description": "The most bedrooms: `4`.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "example": 4
+          },
+          {
+            "name": "price_min_gbp",
+            "in": "query",
+            "required": false,
+            "description": "The lowest price, in pounds: `100000`. For a rent listing, the rent for one month.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "example": 100000
+          },
+          {
+            "name": "price_max_gbp",
+            "in": "query",
+            "required": false,
+            "description": "The highest price, in pounds: `200000`. For a rent listing, the rent for one month.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "example": 200000
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "description": "The page of one listing on the website of the agent or auctioneer: `https://www.example-estates.co.uk/property/12-ash-road-leeds`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "example": "https://www.example-estates.co.uk/property/12-ash-road-leeds"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "The Flip reference of one listing: `flip:listing:TTY5FHYG`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "example": "flip:listing:TTY5FHYG"
+          },
+          {
+            "name": "columns",
+            "in": "query",
+            "required": false,
+            "description": "The columns to give: `[\"id\", \"address\", \"price_gbp\"]`. With no `columns`, each column comes. It changes the size of an answer and not its cost.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "version",
+                  "current",
+                  "url",
+                  "type",
+                  "property_type",
+                  "bedrooms",
+                  "agent_name",
+                  "agent_address",
+                  "agent_email",
+                  "agent_phone",
+                  "address",
+                  "postcode",
+                  "latitude",
+                  "longitude",
+                  "price_gbp",
+                  "price_kind",
+                  "status",
+                  "land_tax_gbp",
+                  "version_at",
+                  "last_seen_at"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "example": [
+              "id",
+              "address",
+              "price_gbp"
+            ]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the answer before, for the next page of the same call.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_listings_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/listings/{id}/versions": {
+      "get": {
+        "operationId": "list_listing_versions",
+        "summary": "Listing Versions",
+        "description": "Gives each version of one listing, oldest first. Each change of a listing, such as a new price or a new status, made a new version, so the versions give the price history of the listing and show a sale that fell through. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The Flip reference of the listing: `flip:listing:TTY5FHYG`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "example": "flip:listing:TTY5FHYG"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the answer before, for the next page of the same call.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "RtGtQcJxvojKLxG2tZOdjTo-FIWRXihvBMQFaSwnuinLjHy1iiqb7O06"
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_listing_versions_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/listings/changes": {
+      "get": {
+        "operationId": "list_listing_changes",
+        "summary": "Listing Changes",
+        "description": "Gives each listing row that Flip wrote after a day or after a cursor, oldest first: a new listing, a new price, a new status, a listing that is gone. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "description": "A UK day, year first: `2026-12-15`. The changes start at the start of that day. Send `since` or `cursor`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "example": "2026-12-15"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list. Send `since` or `cursor`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "description": "One postcode district: `M14`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,2}[0-9][0-9A-Za-z]?$"
+            },
+            "example": "M14"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_listing_changes_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/homes": {
+      "get": {
+        "operationId": "list_homes",
+        "summary": "Homes",
+        "description": "Gives the current record of each home that fits: its address, UPRN, council, council tax band and yearly charge, energy rating and sales. A call needs one lead filter: `postcode`, `district`, `council`, `uprn` or `id`. `number_or_name` works with `postcode`. `council_tax_band` and `energy_rating` work with `postcode` and with `district`. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "postcode",
+            "in": "query",
+            "required": false,
+            "description": "A full postcode: `LS6 2AB`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,2}[0-9][0-9A-Za-z]? ?[0-9][A-Za-z]{2}$"
+            },
+            "example": "LS6 2AB"
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "description": "A postcode district, or a postcode area for each of its districts: `LS6`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,2}([0-9][0-9A-Za-z]?)?$"
+            },
+            "example": "LS6"
+          },
+          {
+            "name": "council",
+            "in": "query",
+            "required": false,
+            "description": "The name of a council, as the column `council` gives it: `Leeds`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "example": "Leeds"
+          },
+          {
+            "name": "uprn",
+            "in": "query",
+            "required": false,
+            "description": "The Unique Property Reference Number of one home: `72123456`.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999999999
+            },
+            "example": 72123456
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "The Flip identifier of one home: `6f1c2a9e-4b7d-8c35-9a10-3e5d7f2b8c64`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "example": "6f1c2a9e-4b7d-8c35-9a10-3e5d7f2b8c64"
+          },
+          {
+            "name": "number_or_name",
+            "in": "query",
+            "required": false,
+            "description": "The house number or the house name, as the column `number_or_name` gives it: `Flat 9, 70`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "example": "Flat 9, 70"
+          },
+          {
+            "name": "council_tax_band",
+            "in": "query",
+            "required": false,
+            "description": "The council tax band: `C`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ]
+            },
+            "example": "C"
+          },
+          {
+            "name": "energy_rating",
+            "in": "query",
+            "required": false,
+            "description": "The energy rating: `D`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ]
+            },
+            "example": "D"
+          },
+          {
+            "name": "columns",
+            "in": "query",
+            "required": false,
+            "description": "The columns to give: `[\"id\", \"number_or_name\", \"street\", \"sales\"]`. With no `columns`, each column comes. It changes the size of an answer and not its cost.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "version",
+                  "current",
+                  "version_at",
+                  "uprn",
+                  "number_or_name",
+                  "street",
+                  "town",
+                  "postcode",
+                  "council",
+                  "council_tax_band",
+                  "council_tax_gbp",
+                  "energy_rating",
+                  "sales"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "example": [
+              "id",
+              "number_or_name",
+              "street",
+              "sales"
+            ]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the answer before, for the next page of the same call.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "Iq3lPd9At7Rlm-kqWGUjR3Wx4GmsuYWTxEHwar92D71-JgtLNK-f5Pg6FF8Wi5TA7FlfEZEjPcvFOkmVZ3UDFKwXRL2SpPQmHtV5FrPAwA"
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_homes_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/homes/{id}/versions": {
+      "get": {
+        "operationId": "list_home_versions",
+        "summary": "Home Versions",
+        "description": "Gives each version of one home record, oldest first. Each change of a home record, such as a new sale, a new council tax band or the charge of a new tax year, made a new version. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The Flip identifier of the home: `6f1c2a9e-4b7d-8c35-9a10-3e5d7f2b8c64`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "example": "6f1c2a9e-4b7d-8c35-9a10-3e5d7f2b8c64"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the answer before, for the next page of the same call.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "kIG-sS3PgjkCQD3bSF_rqOchjcussXAewjxkx-5tW7_GR-w__e60drtv"
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_home_versions_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/homes/changes": {
+      "get": {
+        "operationId": "list_home_changes",
+        "summary": "Home Changes",
+        "description": "Gives each home row that Flip wrote after a day or after a cursor, oldest first: a new home record, a new sale, a new council tax band or charge, a new energy rating. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "description": "A UK day, year first: `2026-12-15`. The changes start at the start of that day. Send `since` or `cursor`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "example": "2026-12-15"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list. Send `since` or `cursor`.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "4VcpuG1JOQsMEfjPFvO9L5hhaeGx8_u8Xr86qCIZMoryAQP4fN7_cmM"
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "description": "One postcode district: `LS6`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,2}[0-9][0-9A-Za-z]?$"
+            },
+            "example": "LS6"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most rows to give, which is the most credits that the call can cost: `25`. 0 is a count.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows, after the credits that they cost and the credits in the wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/list_home_changes_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wallet": {
+      "get": {
+        "operationId": "get_wallet",
+        "summary": "Wallet",
+        "description": "Gives the credits in the wallet and the day when each lot expires, the trial rows left today, the daily cap of this key or connection and what is left of it, the usage of each day, and the address of the Bulk page, where a person orders a file. Free.",
+        "x-flip-mcp-tool": true,
+        "parameters": [
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer. Free.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/get_wallet_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "operationId": "make_file",
+        "summary": "Make File",
+        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
+        "x-flip-mcp-tool": false,
+        "parameters": [
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "type": "string",
+                    "enum": [
+                      "listings",
+                      "homes"
+                    ],
+                    "description": "The table: `listings`."
+                  },
+                  "max_credits": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000000000,
+                    "description": "The most credits that the file can cost: `600000`. 0 is a count."
+                  },
+                  "since": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "A UK day, year first: `2026-12-15`. The file has each row that Flip wrote from the start of that day."
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "A `next_cursor` or a `changes_cursor`. The file has each row that Flip wrote after it."
+                  },
+                  "district": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z]{1,2}([0-9][0-9A-Za-z]?)?$",
+                    "description": "A postcode district, or a postcode area for each of its districts: `M14`. With `since` or `cursor`, one district."
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "sale",
+                      "rent",
+                      "auction"
+                    ],
+                    "description": "For listings, the type of listing: `rent`."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "for_sale",
+                      "under_offer",
+                      "sold_stc",
+                      "sold",
+                      "to_let",
+                      "let_agreed",
+                      "let",
+                      "gone"
+                    ],
+                    "description": "For listings, the status: `for_sale`."
+                  },
+                  "property_type": {
+                    "type": "string",
+                    "enum": [
+                      "flat",
+                      "detached",
+                      "semi_detached",
+                      "terraced",
+                      "bungalow",
+                      "other"
+                    ],
+                    "description": "For listings, the type of property: `terraced`."
+                  },
+                  "bedrooms_min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 50,
+                    "description": "For listings, the fewest bedrooms: `3`."
+                  },
+                  "bedrooms_max": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 50,
+                    "description": "For listings, the most bedrooms: `4`."
+                  },
+                  "price_min_gbp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "For listings, the lowest price, in pounds: `100000`."
+                  },
+                  "price_max_gbp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "For listings, the highest price, in pounds: `200000`."
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z]{1,2}[0-9][0-9A-Za-z]? ?[0-9][A-Za-z]{2}$",
+                    "description": "For homes, a full postcode: `LS6 2AB`."
+                  },
+                  "council": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "For homes, the name of a council: `Leeds`."
+                  },
+                  "council_tax_band": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E",
+                      "F",
+                      "G",
+                      "H",
+                      "I"
+                    ],
+                    "description": "For homes, the council tax band: `C`."
+                  },
+                  "energy_rating": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E",
+                      "F",
+                      "G"
+                    ],
+                    "description": "For homes, the energy rating: `D`."
+                  }
+                },
+                "required": [
+                  "table",
+                  "max_credits"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "table": "listings",
+                "max_credits": 600000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, with the credits that it cost.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/make_file_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/{file_id}": {
+      "get": {
+        "operationId": "get_file",
+        "summary": "File",
+        "description": "Gives the state of a file: `waiting`, `making`, `ready` or `failed`. A ready file has its number of rows, its size, the time when Flip deletes it, the address of its rows and a `changes_cursor`: the changes after that cursor give each row that Flip wrote after the file. A failed file has its problem. Flip deletes a ready file 3 days after it became ready, and a file that Flip deleted is not found. Free.",
+        "x-flip-mcp-tool": false,
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "description": "The `file_id` that `make_file` gave: `01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "example": "01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07"
+          },
+          {
+            "name": "Flip-Reference",
+            "in": "header",
+            "required": false,
+            "description": "A reference of your own for the call, of 100 characters at most. Flip keeps it with the call, and the usage of the account can group by it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer. Free.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/get_file_answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/{file_id}/rows": {
+      "get": {
+        "operationId": "get_file_rows",
+        "summary": "File Rows",
+        "description": "Sends the rows of a ready file as gzip JSON Lines: one row for each line, in the row shape of the table. The address takes `Range`. Free.",
+        "x-flip-mcp-tool": false,
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "description": "The `file_id` that `make_file` gave: `01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file.",
+            "content": {
+              "application/gzip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "A part of the file, for a request with `Range`."
+          },
+          "default": {
+            "description": "A problem, at the status of its kind. A problem costs nothing. `detail` says what to change.",
+            "headers": {
+              "Retry-After": {
+                "description": "The seconds to wait, for the statuses 429 and 503.",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "listing": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The Flip reference of the listing. Each version of a listing has the same id.",
+            "examples": [
+              "flip:listing:TTY5FHYG"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "description": "The number of the version. The first version is 1, and each change adds 1.",
+            "examples": [
+              3
+            ]
+          },
+          "current": {
+            "type": "boolean",
+            "description": "True for the newest version of the listing.",
+            "examples": [
+              true
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The page of the listing on the website of the agent or auctioneer.",
+            "examples": [
+              "https://www.example-estates.co.uk/property/12-ash-road-leeds"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sale",
+              "rent",
+              "auction"
+            ],
+            "description": "The type of the listing.",
+            "examples": [
+              "sale"
+            ]
+          },
+          "property_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "flat",
+              "detached",
+              "semi_detached",
+              "terraced",
+              "bungalow",
+              "other",
+              null
+            ],
+            "description": "The type of the property.",
+            "examples": [
+              "terraced"
+            ]
+          },
+          "bedrooms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of bedrooms.",
+            "examples": [
+              3
+            ]
+          },
+          "agent_name": {
+            "type": "string",
+            "description": "The name of the agent or auctioneer.",
+            "examples": [
+              "Example Estates"
+            ]
+          },
+          "agent_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of the agent or auctioneer.",
+            "examples": [
+              "4 Market Place, Leeds LS1 6DT"
+            ]
+          },
+          "agent_email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email address of the agent or auctioneer. A row has an email address or a phone number.",
+            "examples": [
+              "sales@example-estates.co.uk"
+            ]
+          },
+          "agent_phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The phone number of the agent or auctioneer.",
+            "examples": [
+              "0113 496 0000"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address, as the agent gives it. A row has an address, a postcode or a map pin.",
+            "examples": [
+              "Ash Road, Headingley, Leeds"
+            ]
+          },
+          "postcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The postcode, as the agent gives it: a full postcode, or its first half.",
+            "examples": [
+              "LS6 2AB"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The latitude of the map pin that the agent gives.",
+            "examples": [
+              53.8194
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The longitude of the map pin that the agent gives.",
+            "examples": [
+              -1.5716
+            ]
+          },
+          "price_gbp": {
+            "type": "integer",
+            "description": "The asking price or the guide price, in pounds. For a rent listing, the rent for one month.",
+            "examples": [
+              250000
+            ]
+          },
+          "price_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "asking",
+              "guide",
+              "offers_over",
+              null
+            ],
+            "description": "The kind of price.",
+            "examples": [
+              "offers_over"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "for_sale",
+              "under_offer",
+              "sold_stc",
+              "sold",
+              "to_let",
+              "let_agreed",
+              "let",
+              "gone"
+            ],
+            "description": "The status of the listing. A listing that the agent no longer shows has the status gone.",
+            "examples": [
+              "for_sale"
+            ]
+          },
+          "land_tax_gbp": {
+            "type": "integer",
+            "description": "The land tax on the price, in pounds, at the standard rate of the nation of the home. For a rent listing, the value is 0.",
+            "examples": [
+              2500
+            ]
+          },
+          "version_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time when this version began. For version 1, the time when Flip first found the listing.",
+            "examples": [
+              "2026-12-15T09:12:44Z"
+            ]
+          },
+          "last_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time when Flip last found the listing.",
+            "examples": [
+              "2026-12-22T04:31:07Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "current",
+          "url",
+          "type",
+          "property_type",
+          "bedrooms",
+          "agent_name",
+          "agent_address",
+          "agent_email",
+          "agent_phone",
+          "address",
+          "postcode",
+          "latitude",
+          "longitude",
+          "price_gbp",
+          "price_kind",
+          "status",
+          "land_tax_gbp",
+          "version_at",
+          "last_seen_at"
+        ]
+      },
+      "home": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Flip identifier of the home. Each version of a home has the same id.",
+            "examples": [
+              "6f1c2a9e-4b7d-8c35-9a10-3e5d7f2b8c64"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "description": "The number of the version. The first version is 1, and each change adds 1.",
+            "examples": [
+              2
+            ]
+          },
+          "current": {
+            "type": "boolean",
+            "description": "True for the newest version of the home.",
+            "examples": [
+              true
+            ]
+          },
+          "version_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time when this version began. For version 1, the time when Flip added the home.",
+            "examples": [
+              "2026-12-20T02:14:09Z"
+            ]
+          },
+          "uprn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The Unique Property Reference Number of the home.",
+            "examples": [
+              72123456
+            ]
+          },
+          "number_or_name": {
+            "type": "string",
+            "description": "The house number or the house name. For a flat, the flat comes first.",
+            "examples": [
+              "Flat 9, 70"
+            ]
+          },
+          "street": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The street.",
+            "examples": [
+              "Ash Road"
+            ]
+          },
+          "town": {
+            "type": "string",
+            "description": "The town or the city.",
+            "examples": [
+              "Leeds"
+            ]
+          },
+          "postcode": {
+            "type": "string",
+            "description": "The full postcode.",
+            "examples": [
+              "LS6 2AB"
+            ]
+          },
+          "council": {
+            "type": "string",
+            "description": "The name of the council of the home.",
+            "examples": [
+              "Leeds"
+            ]
+          },
+          "council_tax_band": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              null
+            ],
+            "description": "The council tax band: A to H, and I in Wales.",
+            "examples": [
+              "C"
+            ]
+          },
+          "council_tax_gbp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The council tax of the home for one year, in pounds.",
+            "examples": [
+              1784
+            ]
+          },
+          "energy_rating": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              null
+            ],
+            "description": "The energy rating on the newest energy certificate of the home.",
+            "examples": [
+              "D"
+            ]
+          },
+          "sales": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "sold_on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "The day of the sale.",
+                  "examples": [
+                    "2021-03-04"
+                  ]
+                },
+                "price_gbp": {
+                  "type": "integer",
+                  "description": "The price, in pounds.",
+                  "examples": [
+                    250000
+                  ]
+                }
+              },
+              "required": [
+                "sold_on",
+                "price_gbp"
+              ]
+            },
+            "description": "The sales of the home, newest first.",
+            "examples": [
+              [
+                {
+                  "sold_on": "2021-03-04",
+                  "price_gbp": 250000
+                }
+              ]
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "current",
+          "version_at",
+          "uprn",
+          "number_or_name",
+          "street",
+          "town",
+          "postcode",
+          "council",
+          "council_tax_band",
+          "council_tax_gbp",
+          "energy_rating",
+          "sales"
+        ]
+      },
+      "list_listings_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/listing"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "list_listing_versions_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/listing"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "list_listing_changes_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/listing"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "list_homes_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/home"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "list_home_versions_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/home"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "list_home_changes_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call: `ans_`, the UK day and 12 characters.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "row_count": {
+            "type": "integer",
+            "description": "The number of rows in this answer.",
+            "examples": [
+              25
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for each row, and 1 for a count or for an answer with no row.",
+            "examples": [
+              25
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              8423
+            ]
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no daily cap."
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "examples": [
+              312
+            ]
+          },
+          "matched_is_more": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when more than 10,000 rows fit. Null when `matched` is null.",
+            "examples": [
+              false
+            ]
+          },
+          "more": {
+            "type": "boolean",
+            "description": "True when more rows come after this answer.",
+            "examples": [
+              true
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "examples": [
+              "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "examples": [
+              "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/home"
+            }
+          }
+        },
+        "required": [
+          "answer_id",
+          "row_count",
+          "credits",
+          "wallet_credits",
+          "trial_rows_left_today",
+          "key_credits_left_today",
+          "matched",
+          "matched_is_more",
+          "more",
+          "next_cursor",
+          "changes_cursor",
+          "rows"
+        ]
+      },
+      "get_wallet_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet. 1 credit gets 1 row.",
+            "examples": [
+              8423
+            ]
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "trial",
+                    "bought",
+                    "granted"
+                  ],
+                  "description": "Where the credits came from: the trial, a top-up, or Flip.",
+                  "examples": [
+                    "bought"
+                  ]
+                },
+                "credits": {
+                  "type": "integer",
+                  "description": "The credits left of the lot.",
+                  "examples": [
+                    8423
+                  ]
+                },
+                "expires_on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "The last UK day on which the credits can be spent.",
+                  "examples": [
+                    "2027-12-21"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "credits",
+                "expires_on"
+              ]
+            },
+            "description": "Each lot of credits in the wallet. The lot that expires first comes first, and Flip spends it first.",
+            "examples": [
+              [
+                {
+                  "kind": "bought",
+                  "credits": 8423,
+                  "expires_on": "2027-12-21"
+                }
+              ]
+            ]
+          },
+          "trial_ends_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The last day of the trial. Null when the wallet has no trial credits."
+          },
+          "trial_rows_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The rows that the trial can still give today. Trial credits get 1,000 rows in one UK day. Null when the wallet has no trial credits."
+          },
+          "key_daily_credit_cap": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The most credits that this key or connection can spend in one UK day. Null when it has no cap.",
+            "examples": [
+              5000
+            ]
+          },
+          "key_credits_left_today": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that this key or connection can still spend today. Null when it has no cap.",
+            "examples": [
+              4200
+            ]
+          },
+          "resets_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The start of the next UK day, when the daily limits start again.",
+            "examples": [
+              "2026-12-23T00:00:00Z"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of the key, or the name of the MCP client of the connection.",
+                  "examples": [
+                    "production"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "connection"
+                  ],
+                  "description": "An API key, or a connection of an MCP client.",
+                  "examples": [
+                    "key"
+                  ]
+                },
+                "daily_credit_cap": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The most credits that it can spend in one UK day. Null when it has no cap.",
+                  "examples": [
+                    5000
+                  ]
+                },
+                "credits_today": {
+                  "type": "integer",
+                  "description": "The credits that it spent today.",
+                  "examples": [
+                    800
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "daily_credit_cap",
+                "credits_today"
+              ]
+            },
+            "description": "Each key and each connection of the account, with its daily cap and the credits that it spent today.",
+            "examples": [
+              [
+                {
+                  "name": "production",
+                  "kind": "key",
+                  "daily_credit_cap": 5000,
+                  "credits_today": 800
+                }
+              ]
+            ]
+          },
+          "usage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "The UK day.",
+                  "examples": [
+                    "2026-12-22"
+                  ]
+                },
+                "calls": {
+                  "type": "integer",
+                  "description": "The calls of the day.",
+                  "examples": [
+                    12
+                  ]
+                },
+                "rows": {
+                  "type": "integer",
+                  "description": "The rows that the calls gave.",
+                  "examples": [
+                    2400
+                  ]
+                },
+                "credits": {
+                  "type": "integer",
+                  "description": "The credits that the calls cost.",
+                  "examples": [
+                    2403
+                  ]
+                }
+              },
+              "required": [
+                "day",
+                "calls",
+                "rows",
+                "credits"
+              ]
+            },
+            "description": "The usage of each of the last 7 UK days that has a call, the newest first.",
+            "examples": [
+              [
+                {
+                  "day": "2026-12-22",
+                  "calls": 12,
+                  "rows": 2400,
+                  "credits": 2403
+                }
+              ]
+            ]
+          },
+          "bulk_page": {
+            "type": "string",
+            "description": "The address of the Bulk page, where a person orders a file of the rows.",
+            "examples": [
+              "https://flipproperty.uk/account/bulk"
+            ]
+          }
+        },
+        "required": [
+          "answer_id",
+          "wallet_credits",
+          "lots",
+          "trial_ends_on",
+          "trial_rows_left_today",
+          "key_daily_credit_cap",
+          "key_credits_left_today",
+          "resets_at",
+          "keys",
+          "usage",
+          "bulk_page"
+        ]
+      },
+      "make_file_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of the call.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "credits": {
+            "type": "integer",
+            "description": "The credits that this call cost: 1 for a count, and 0 for an order. Flip charges the rows of a file when the file is ready.",
+            "examples": [
+              0
+            ]
+          },
+          "wallet_credits": {
+            "type": "integer",
+            "description": "The credits in the wallet after this call.",
+            "examples": [
+              600000
+            ]
+          },
+          "credits_needed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "For a count, the number of rows, which is the credits that the file costs. Null for an order."
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The identifier of the file. Send it to `get_file`. Null for a count.",
+            "examples": [
+              "01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "waiting",
+              null
+            ],
+            "description": "The state of the file. Null for a count.",
+            "examples": [
+              "waiting"
+            ]
+          }
+        },
+        "required": [
+          "answer_id",
+          "credits",
+          "wallet_credits",
+          "credits_needed",
+          "file_id",
+          "state"
+        ]
+      },
+      "get_file_answer": {
+        "type": "object",
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "The identifier of this call.",
+            "examples": [
+              "ans_2026-12-22_7HK2M4Q9XW1B"
+            ]
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The identifier of the file.",
+            "examples": [
+              "01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "making",
+              "ready",
+              "failed"
+            ],
+            "description": "The state of the file.",
+            "examples": [
+              "ready"
+            ]
+          },
+          "table": {
+            "type": "string",
+            "enum": [
+              "listings",
+              "homes"
+            ],
+            "description": "The table of the rows.",
+            "examples": [
+              "listings"
+            ]
+          },
+          "ordered_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time of the order.",
+            "examples": [
+              "2026-12-22T10:04:11Z"
+            ]
+          },
+          "order_answer_id": {
+            "type": "string",
+            "description": "The `answer_id` of the call that ordered the file.",
+            "examples": [
+              "ans_2026-12-22_4TQ8ZK1N0CMD"
+            ]
+          },
+          "row_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The number of rows in the file. Null until the file is ready.",
+            "examples": [
+              584213
+            ]
+          },
+          "credits": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The credits that the file cost: 1 for each row. Null until the file is ready.",
+            "examples": [
+              584213
+            ]
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The size of the file, in bytes. Null until the file is ready.",
+            "examples": [
+              48211094
+            ]
+          },
+          "ready_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The time when the file became ready.",
+            "examples": [
+              "2026-12-22T10:09:53Z"
+            ]
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The time when Flip deletes the file: 3 days after it became ready, or 3 days after it failed.",
+            "examples": [
+              "2026-12-25T10:09:53Z"
+            ]
+          },
+          "rows_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of the rows of a ready file: gzip JSON Lines. Send `GET` with the key. The address takes `Range`, and it is free.",
+            "examples": [
+              "https://api.flipproperty.uk/v1/files/01a2f4c8-9b3e-7d21-8f60-5c4b3a291e07/rows"
+            ]
+          },
+          "changes_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For a ready file: send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the file.",
+            "examples": [
+              "YOlCOlCIlIDVR7ZREK_pvAjVyXnIvGB7Gpq_2R4cl1I1Kc5MXRXgWu4"
+            ]
+          },
+          "problem": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The address of the page about this kind of problem.",
+                "examples": [
+                  "https://flipproperty.uk/problems/cost_above_max"
+                ]
+              },
+              "status": {
+                "type": "integer",
+                "description": "The HTTP status of the kind.",
+                "examples": [
+                  422
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "The kind in a few words.",
+                "examples": [
+                  "Cost above maximum"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "description": "What went wrong, and what to change.",
+                "examples": [
+                  "The file has more rows than `max_credits`."
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cost_above_max",
+                  "wallet_too_low",
+                  "daily_limit_reached",
+                  "sign_in_needed",
+                  "fault"
+                ],
+                "description": "The kind of problem.",
+                "examples": [
+                  "cost_above_max"
+                ]
+              },
+              "fix": {
+                "type": "string",
+                "enum": [
+                  "change_input",
+                  "top_up",
+                  "wait",
+                  "sign_in",
+                  "send_again"
+                ],
+                "description": "What to do before the same order is sent again.",
+                "examples": [
+                  "change_input"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "status",
+              "title",
+              "detail",
+              "kind",
+              "fix"
+            ],
+            "description": "The problem of a failed file. Null for each other state."
+          }
+        },
+        "required": [
+          "answer_id",
+          "file_id",
+          "state",
+          "table",
+          "ordered_at",
+          "order_answer_id",
+          "row_count",
+          "credits",
+          "bytes",
+          "ready_at",
+          "expires_at",
+          "rows_url",
+          "changes_cursor",
+          "problem"
+        ]
+      },
+      "problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The address of the page about the kind of problem."
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status of the kind."
+          },
+          "title": {
+            "type": "string",
+            "description": "The kind in a few words."
+          },
+          "detail": {
+            "type": "string",
+            "description": "What went wrong, and what to change."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invalid_request",
+              "sign_in_needed",
+              "wallet_too_low",
+              "not_permitted",
+              "not_found",
+              "conflict",
+              "cost_above_max",
+              "daily_limit_reached",
+              "too_many_requests",
+              "fault",
+              "unavailable"
+            ],
+            "description": "The kind of problem: `invalid_request` (400): send again with a correct input. `sign_in_needed` (401): send again with a key that works. `wallet_too_low` (402): send again after a top-up. `not_permitted` (403): send again no. `not_found` (404): send again no. `conflict` (409): send again when the file of the account is complete. `cost_above_max` (422): send again with a larger `max_credits`. `max_credits` 0 gives the count for 1 credit. `daily_limit_reached` (429): send again after `resets_at`. A top-up also ends the limit of a trial, and a larger cap ends a daily cap. `too_many_requests` (429): send again after `retry_after_seconds`. `fault` (500): send again the same call. `unavailable` (503): send again after `retry_after_seconds`."
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first input that is incorrect."
+          },
+          "faults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "The input that is incorrect."
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "What is incorrect, and what the input takes."
+                }
+              },
+              "required": [
+                "field",
+                "detail"
+              ]
+            },
+            "description": "Each input that is incorrect."
+          },
+          "fix": {
+            "type": "string",
+            "enum": [
+              "change_input",
+              "sign_in",
+              "top_up",
+              "wait",
+              "send_again",
+              "none"
+            ],
+            "description": "What to do before the call is sent again."
+          },
+          "retry_after_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The seconds to wait before the same call."
+          },
+          "resets_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The time when a daily limit starts again: the start of the next UK day."
+          },
+          "credits_needed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The least credits that the call needs."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The reference of the request. Give it to Flip with a question."
+          }
+        },
+        "required": [
+          "type",
+          "status",
+          "title",
+          "detail",
+          "kind",
+          "field",
+          "faults",
+          "fix",
+          "retry_after_seconds",
+          "resets_at",
+          "credits_needed",
+          "request_id"
+        ],
+        "examples": [
+          {
+            "type": "https://flipproperty.uk/problems/invalid_request",
+            "status": 400,
+            "title": "Incorrect request",
+            "detail": "A list of listings needs one lead filter: `id`, `url`, `district`, `type`.",
+            "kind": "invalid_request",
+            "field": null,
+            "fix": "change_input",
+            "retry_after_seconds": null,
+            "resets_at": null,
+            "credits_needed": null,
+            "request_id": "0198e3d2-5a0c-7b1e-9d44-2f6a8c1b7e53",
+            "faults": []
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "key": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "An API key of the account, which starts with `flip_live_`. A person makes a key on the account pages of the website: https://flipproperty.uk/account."
+      }
+    }
+  }
+}

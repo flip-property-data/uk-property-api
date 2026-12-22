@@ -1,0 +1,17 @@
+name: Request
+description: A column, a filter or an example that you need and Flip doesn't have.
+labels: ["request"]
+body:
+  - type: textarea
+    id: project
+    attributes:
+      label: Your project
+      description: The tool, the product or the analysis that you're making.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need from Flip
+    validations:
+      required: true

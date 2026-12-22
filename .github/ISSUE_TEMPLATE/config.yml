@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Your Account
+    url: https://flipproperty.uk/contact
+    about: A payment, a refund, your key or your trial. An issue here is public, so write to us in private.
+  - name: Security
+    url: https://flipproperty.uk/contact
+    about: Report a security problem in private, with the topic Security.
+  - name: Docs
+    url: https://flipproperty.uk/docs
+    about: The calls, the filters, the columns and the problems.

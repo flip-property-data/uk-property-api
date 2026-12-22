@@ -1,0 +1,39 @@
+name: Call Problem
+description: A call fails, or its answer differs from the docs.
+labels: ["api"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public, so leave your key out.
+  - type: dropdown
+    id: from
+    attributes:
+      label: Where you called from
+      options:
+        - The API
+        - An MCP client
+        - The Bulk page
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: The call
+      description: The request with no key, or your question and the name of your MCP client.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: The answer or the problem
+      description: With its `answer_id` or `request_id`, we can find the call.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: The answer you expected
+    validations:
+      required: true

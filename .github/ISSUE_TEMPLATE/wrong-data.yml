@@ -1,0 +1,33 @@
+name: Wrong Data
+description: A listing or a home record is wrong, or a home is missing.
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public, so leave your key out.
+  - type: dropdown
+    id: fault
+    attributes:
+      label: The fault
+      options:
+        - A home is on the market and Flip doesn't have it
+        - The price or the status is wrong
+        - The address or the postcode is wrong
+        - The agent's contact details are wrong
+        - A home record is wrong
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: row
+    attributes:
+      label: The row
+      description: The `id` of the listing or the home record, or the `answer_id` of the answer it came in.
+      placeholder: flip:listing:TTY5FHYG
+  - type: textarea
+    id: right
+    attributes:
+      label: The right value
+      description: Flip's value, the right one, and a link to where you saw it.
+    validations:
+      required: true
