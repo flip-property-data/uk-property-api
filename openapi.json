@@ -763,7 +763,7 @@
       "get": {
         "operationId": "list_home_changes",
         "summary": "Home Changes",
-        "description": "Gives each home row that Flip wrote after a day or after a cursor, oldest first: a new home record, a new sale, a new council tax band or charge, a new energy rating. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each home row that Flip wrote after a day or after a cursor, oldest first: a new home record, a new sale, a new council tax band or charge, a new energy rating, a record that ended because the home has another. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
