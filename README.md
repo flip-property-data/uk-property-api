@@ -17,22 +17,22 @@ This is part of the answer, with one of its rows:
 ```json
 {
   "credits": 3,
-  "matched": 39,
+  "matched": 41,
   "more": true,
-  "next_cursor": "-fs-SmpYnUJBM0Y0OGIgqzZBChP_IZ2FxaZp0-UpP56ykD7tpPKXO0uxsngfy1rMdN2MQXsdhLNgyZ4r5vepUJ-ajKKZz7x3Wak3cZnnCeg5yAE",
+  "next_cursor": "u-niNeN86RAQWzeSAlbOMfIRypTfW83X7CAHswDN9IsZid0Jt5Qayw9-6pkDLstJJgSjNtjWjiJJdulgPkPuF6NhIGkCOdRYA4YBl_DPko_TXt0",
   "rows": [
     {
-      "id": "flip:listing:5L2ETQPQ",
+      "id": "flip:listing:2FK7VW2J",
       "version": 1,
       "type": "sale",
-      "bedrooms": 2,
-      "address": "Carlton Avenue, Rusholme, Manchester, M14 7WL",
-      "postcode": "M14 7WL",
-      "price_gbp": 160000,
+      "bedrooms": 3,
+      "address": "Moss Lane East, Manchester",
+      "postcode": null,
+      "price_gbp": 154000,
       "status": "for_sale",
-      "agent_name": "EweMove Sales & Lettings",
-      "agent_phone": "01926 351466",
-      "agent_email": "basingstoke@ewemove.com"
+      "agent_name": "Let Property",
+      "agent_phone": "0141 674 1833",
+      "agent_email": "hello@letproperty.co.uk"
     }
   ]
 }
