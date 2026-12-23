@@ -139,7 +139,7 @@
             "name": "url",
             "in": "query",
             "required": false,
-            "description": "The page of one listing on the website of the agent or auctioneer: `https://www.example-estates.co.uk/property/12-ash-road-leeds`.",
+            "description": "The page of one listing on the website of the agent or auctioneer: `https://www.example-estates.co.uk/property/12-ash-road-leeds`. A slash at the end, `http` and tracking parameters make no difference.",
             "schema": {
               "type": "string",
               "maxLength": 2000
@@ -486,7 +486,7 @@
             "name": "council",
             "in": "query",
             "required": false,
-            "description": "The name of a council, as the column `council` gives it: `Leeds`.",
+            "description": "The name of a council, as the column `council` gives it, in any letter case: `Leeds`.",
             "schema": {
               "type": "string",
               "maxLength": 100
@@ -1030,7 +1030,7 @@
                   "council": {
                     "type": "string",
                     "maxLength": 100,
-                    "description": "For homes, the name of a council: `Leeds`."
+                    "description": "For homes, the name of a council, in any letter case: `Leeds`."
                   },
                   "council_tax_band": {
                     "type": "string",
@@ -1325,7 +1325,7 @@
               "string",
               "null"
             ],
-            "description": "The email address of the agent or auctioneer. A row has an email address or a phone number.",
+            "description": "The email address of the branch that sells or lets the home, or of the agent or auctioneer. A row has an email address or a phone number.",
             "examples": [
               "sales@example-estates.co.uk"
             ]
@@ -1335,7 +1335,7 @@
               "string",
               "null"
             ],
-            "description": "The phone number of the agent or auctioneer.",
+            "description": "The phone number of the branch that sells or lets the home, or of the agent or auctioneer.",
             "examples": [
               "0113 496 0000"
             ]
@@ -1730,6 +1730,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -1771,6 +1778,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
@@ -1848,6 +1856,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -1889,6 +1904,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
@@ -1966,6 +1982,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -2007,6 +2030,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
@@ -2084,6 +2108,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -2125,6 +2156,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
@@ -2202,6 +2234,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -2243,6 +2282,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
@@ -2320,6 +2360,13 @@
               true
             ]
           },
+          "size_limit_reached": {
+            "type": "boolean",
+            "description": "True when this page ended because the answer was full, so it has fewer rows than `limit`. `next_cursor` gives the rest.",
+            "examples": [
+              false
+            ]
+          },
           "next_cursor": {
             "type": [
               "string",
@@ -2361,6 +2408,7 @@
           "matched",
           "matched_is_more",
           "more",
+          "size_limit_reached",
           "next_cursor",
           "changes_cursor",
           "rows"
