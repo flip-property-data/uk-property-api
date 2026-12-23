@@ -73,7 +73,7 @@
             "name": "property_type",
             "in": "query",
             "required": false,
-            "description": "The type of property: `terraced`.",
+            "description": "The type of property: `terraced`. `house` gives the homes whose website says house and no more, and no other value gives them.",
             "schema": {
               "type": "string",
               "enum": [
@@ -82,6 +82,7 @@
                 "semi_detached",
                 "terraced",
                 "bungalow",
+                "house",
                 "other"
               ]
             },
@@ -994,9 +995,10 @@
                       "semi_detached",
                       "terraced",
                       "bungalow",
+                      "house",
                       "other"
                     ],
-                    "description": "For listings, the type of property: `terraced`."
+                    "description": "For listings, the type of property: `terraced`. `house` gives the homes whose website says house and no more, and no other value gives them."
                   },
                   "bedrooms_min": {
                     "type": "integer",
@@ -1285,10 +1287,11 @@
               "semi_detached",
               "terraced",
               "bungalow",
+              "house",
               "other",
               null
             ],
-            "description": "The type of the property.",
+            "description": "The type of the property. `house` means that the website says house and no more.",
             "examples": [
               "terraced"
             ]

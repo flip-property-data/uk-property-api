@@ -27,6 +27,7 @@ KIND = {
     "semi_detached": "semi-detached",
     "terraced": "terrace",
     "bungalow": "bungalow",
+    "house": "house",
 }
 
 spent = 0
