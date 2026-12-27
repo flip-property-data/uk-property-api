@@ -2497,7 +2497,7 @@
               "integer",
               "null"
             ],
-            "description": "The rows that the trial can still give today. Trial credits get 1,000 rows in one UK day. Null when the wallet has no trial credits."
+            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
           },
           "key_daily_credit_cap": {
             "type": [

@@ -88,7 +88,7 @@ It answers the questions above. Flip is in [Claude's directory](https://claude.a
 
 A credit costs £0.001, or less with a larger top-up. One credit gets one version of a listing or of a home record. A count or an answer with no rows also costs 1 credit, and a problem costs nothing.
 
-The trial is 10,000 credits for 14 days, for up to 1,000 rows a day. Trial credits don't cover a bulk file. The [Price page](https://flipproperty.uk/price) has the top-ups.
+The trial is 10,000 credits for 14 days. Trial credits don't cover a bulk file. The [Price page](https://flipproperty.uk/price) has the top-ups.
 
 ## Help
 
