@@ -914,7 +914,7 @@
       "post": {
         "operationId": "make_file",
         "summary": "Make File",
-        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
+        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor, oldest first. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
         "x-flip-mcp-tool": false,
         "parameters": [
           {
