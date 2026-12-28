@@ -17,9 +17,9 @@ This is part of the answer, with one of its rows:
 ```json
 {
   "credits": 3,
-  "matched": 41,
+  "matched": 44,
   "more": true,
-  "next_cursor": "u-niNeN86RAQWzeSAlbOMfIRypTfW83X7CAHswDN9IsZid0Jt5Qayw9-6pkDLstJJgSjNtjWjiJJdulgPkPuF6NhIGkCOdRYA4YBl_DPko_TXt0",
+  "next_cursor": "3OeAZxBpbN1sfR9q1g5KzSow8WV7QT9lKJ6DzIG0TwccO_cXfKSH6IxtUeI5TmpVi0RCcUnLQrUF3K-oP1f9y8KL1X0AgxOnkQj_3XrQfuqWTTU",
   "rows": [
     {
       "id": "flip:listing:2FK7VW2J",
