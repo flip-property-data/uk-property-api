@@ -2,7 +2,7 @@
 
 **UK residential property data. Listings and home records, refreshed daily.**
 
-The listings are homes for sale, to rent and at auction across the UK, directly from the agents and auctioneers. Each has its address, price, status and the agent's contact details. A change makes a new version, so you can query a price cut or a sale that fell through. A home record has the address, UPRN, council tax, sale history and energy rating.
+The listings are homes for sale, to rent and at auction across the UK, directly from the agents and auctioneers. Each has its address, price, status and the agent's contact details. A new price or status makes a new version that says what changed, so you can query a price cut or a sale that fell through. A home record has the address, UPRN, council tax, sale history and energy rating.
 
 [Start a free trial](https://flipproperty.uk/sign-in), no card needed, and [make a key](https://flipproperty.uk/account/keys). Then ask what's for sale in M14 under £200,000:
 

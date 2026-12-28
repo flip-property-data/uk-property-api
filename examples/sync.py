@@ -27,6 +27,11 @@ def keep(rows):
         "insert or replace into listings values (?, ?, ?, ?)",
         [(district, row["id"], row["version"], json.dumps(row)) for row in rows],
     )
+    # A current row is the newest of its id, so a higher version in the copy is from before Flip started its versions again.
+    db.executemany(
+        "delete from listings where id = ? and version > ?",
+        [(row["id"], row["version"]) for row in rows if row["current"]],
+    )
     db.execute("insert or replace into cursors values (?, ?, ?)", (district, walk, feed))
     db.commit()
     return len(rows)

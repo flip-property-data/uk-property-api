@@ -188,6 +188,9 @@
                   "status",
                   "land_tax_gbp",
                   "version_at",
+                  "change",
+                  "previous_price_gbp",
+                  "previous_status",
                   "last_seen_at"
                 ]
               }
@@ -273,7 +276,7 @@
       "get": {
         "operationId": "list_listing_versions",
         "summary": "Listing Versions",
-        "description": "Gives each version of one listing, oldest first. Each change of a listing, such as a new price or a new status, made a new version, so the versions give the price history of the listing and show a sale that fell through. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each version of one listing, oldest first. A new price or a new status makes a new version, and `change` says which, so the versions give the price history of the listing and show a sale that fell through. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -360,7 +363,7 @@
       "get": {
         "operationId": "list_listing_changes",
         "summary": "Listing Changes",
-        "description": "Gives each listing row that Flip wrote after a day or after a cursor, oldest first: a new listing, a new price, a new status, a listing that is gone. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each change of a listing after a day or after a cursor, oldest first. `change` says what happened: `new` is a new listing, `price` a new price, `going` a listing that is now under offer, agreed, sold or let, `back` one that is on offer again, and `gone` one that the agent has taken down. `previous_price_gbp` and `previous_status` give the price and the status before. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -1245,7 +1248,7 @@
           },
           "version": {
             "type": "integer",
-            "description": "The number of the version. The first version is 1, and each change adds 1.",
+            "description": "The number of the version. The first version is 1, and each change of the price or the status gives the next version a higher number. A number can be skipped.",
             "examples": [
               3
             ]
@@ -1438,6 +1441,55 @@
               "2026-12-15T09:12:44Z"
             ]
           },
+          "change": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "new",
+              "price",
+              "going",
+              "back",
+              "gone",
+              null
+            ],
+            "description": "What happened to the home when this version began. `new`: the agent started to offer it. `price`: the agent asks a different price. `going`: it is under offer, sold STC, sold, let agreed or let. `back`: the agent offers it again. `gone`: the agent took it down. Empty when the home was already on offer when Flip first read it, so Flip can't say when it came.",
+            "examples": [
+              "price"
+            ]
+          },
+          "previous_price_gbp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The price of the version before, in pounds. Empty when `change` is empty or `new`.",
+            "examples": [
+              260000
+            ]
+          },
+          "previous_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "for_sale",
+              "under_offer",
+              "sold_stc",
+              "sold",
+              "to_let",
+              "let_agreed",
+              "let",
+              "gone",
+              null
+            ],
+            "description": "The status of the version before. Empty when `change` is empty or `new`.",
+            "examples": [
+              "for_sale"
+            ]
+          },
           "last_seen_at": {
             "type": "string",
             "format": "date-time",
@@ -1468,6 +1520,9 @@
           "status",
           "land_tax_gbp",
           "version_at",
+          "change",
+          "previous_price_gbp",
+          "previous_status",
           "last_seen_at"
         ]
       },

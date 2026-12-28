@@ -19,9 +19,7 @@ new = [
     row
     for page, _ in flip.changes("/listings/changes", district, since=since)
     for row in page
-    if row["version"] == 1
-    and flip.day(row["version_at"]) >= since
-    and (most is None or row["type"] != "rent" and row["price_gbp"] < most)
+    if row["change"] == "new" and (most is None or row["type"] != "rent" and row["price_gbp"] < most)
 ]
 
 print(f"New in {district} since {flip.spoken(since)}: {len(new)}\n")
