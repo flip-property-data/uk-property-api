@@ -2,7 +2,7 @@
 
     python3 sync.py M14
 
-The first run puts each listing of the district in flip.db, the gone ones too. A later run adds the changes.
+The first run puts each listing of the district in flip.db, but not the gone ones. A later run adds the changes.
 """
 
 import json

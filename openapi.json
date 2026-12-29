@@ -20,7 +20,7 @@
       "get": {
         "operationId": "list_listings",
         "summary": "Listings",
-        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. With no `status`, the listings of each status come, `gone` included. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. A listing that the agent has taken down is `gone`, and here only its `id` or its `url` gives it. `list_listing_changes` gives the change when a listing goes. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -53,7 +53,7 @@
             "name": "status",
             "in": "query",
             "required": false,
-            "description": "The status of the listing: `for_sale`.",
+            "description": "The status of the listing: `for_sale`. A list with no `status` has each status but `gone`.",
             "schema": {
               "type": "string",
               "enum": [
@@ -63,8 +63,7 @@
                 "sold",
                 "to_let",
                 "let_agreed",
-                "let",
-                "gone"
+                "let"
               ]
             },
             "example": "for_sale"
@@ -917,7 +916,7 @@
       "post": {
         "operationId": "make_file",
         "summary": "Make File",
-        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor, oldest first. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
+        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor, oldest first. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. It leaves out the listings that are `gone`: the agent has taken them down. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
         "x-flip-mcp-tool": false,
         "parameters": [
           {
@@ -985,10 +984,9 @@
                       "sold",
                       "to_let",
                       "let_agreed",
-                      "let",
-                      "gone"
+                      "let"
                     ],
-                    "description": "For listings, the status: `for_sale`."
+                    "description": "For listings, the status: `for_sale`. A file of current rows with no `status` has each status but `gone`."
                   },
                   "property_type": {
                     "type": "string",
@@ -1681,6 +1679,16 @@
                   "examples": [
                     250000
                   ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "additional"
+                  ],
+                  "description": "Given only for a sale that the official record marks as additional: a repossession, a buy-to-let with a mortgage, or a buyer that is a company. An ordinary sale has no `kind`, and neither has a sale in Scotland.",
+                  "examples": [
+                    "additional"
+                  ]
                 }
               },
               "required": [
@@ -1688,7 +1696,7 @@
                 "price_gbp"
               ]
             },
-            "description": "The sales of the home, newest first.",
+            "description": "The sales of the home itself, newest first. A sale of land or of a whole site is not one of them.",
             "examples": [
               [
                 {
