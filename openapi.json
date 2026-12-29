@@ -864,7 +864,7 @@
       "get": {
         "operationId": "get_wallet",
         "summary": "Wallet",
-        "description": "Gives the credits in the wallet and the day when each lot expires, the trial rows left today, the daily cap of this key or connection and what is left of it, the usage of each day, and the address of the Bulk page, where a person orders a file. Free.",
+        "description": "Gives the credits in the wallet and the day when each lot expires, the last day of the trial, the daily cap of this key or connection and what is left of it, the usage of each day, and the address of the Bulk page, where a person orders a file. Free.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -1755,13 +1755,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -1839,7 +1832,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -1881,13 +1873,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -1965,7 +1950,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -2007,13 +1991,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -2091,7 +2068,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -2133,13 +2109,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -2217,7 +2186,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -2259,13 +2227,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -2343,7 +2304,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -2385,13 +2345,6 @@
               8423
             ]
           },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
-          },
           "key_credits_left_today": {
             "type": [
               "integer",
@@ -2469,7 +2422,6 @@
           "row_count",
           "credits",
           "wallet_credits",
-          "trial_rows_left_today",
           "key_credits_left_today",
           "matched",
           "matched_is_more",
@@ -2554,13 +2506,6 @@
             ],
             "format": "date",
             "description": "The last day of the trial. Null when the wallet has no trial credits."
-          },
-          "trial_rows_left_today": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The rows that the trial can still give today. Null when the wallet has no trial credits."
           },
           "key_daily_credit_cap": {
             "type": [
@@ -2717,7 +2662,6 @@
           "wallet_credits",
           "lots",
           "trial_ends_on",
-          "trial_rows_left_today",
           "key_daily_credit_cap",
           "key_credits_left_today",
           "resets_at",
@@ -3046,7 +2990,7 @@
               "fault",
               "unavailable"
             ],
-            "description": "The kind of problem: `invalid_request` (400): send again with a correct input. `sign_in_needed` (401): send again with a key that works. `wallet_too_low` (402): send again after a top-up. `not_permitted` (403): send again no. `not_found` (404): send again no. `conflict` (409): send again when the file of the account is complete. `cost_above_max` (422): send again with a larger `max_credits`. `max_credits` 0 gives the count for 1 credit. `daily_limit_reached` (429): send again after `resets_at`. A top-up also ends the limit of a trial, and a larger cap ends a daily cap. `too_many_requests` (429): send again after `retry_after_seconds`. `fault` (500): send again the same call. `unavailable` (503): send again after `retry_after_seconds`."
+            "description": "The kind of problem: `invalid_request` (400): send again with a correct input. `sign_in_needed` (401): send again with a key that works. `wallet_too_low` (402): send again after a top-up. `not_permitted` (403): send again no. `not_found` (404): send again no. `conflict` (409): send again when the file of the account is complete. `cost_above_max` (422): send again with a larger `max_credits`. `max_credits` 0 gives the count for 1 credit. `daily_limit_reached` (429): send again after `resets_at`, or with a larger daily cap. `too_many_requests` (429): send again after `retry_after_seconds`. `fault` (500): send again the same call. `unavailable` (503): send again after `retry_after_seconds`."
           },
           "field": {
             "type": [
