@@ -275,7 +275,7 @@
       "get": {
         "operationId": "list_listing_versions",
         "summary": "Listing Versions",
-        "description": "Gives each version of one listing, oldest first. A new price or a new status makes a new version, and `change` says which, so the versions give the price history of the listing and show a sale that fell through. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each version of one listing, oldest first. A new price or a new status makes a new version, and `change` says which, so the versions give the price history of the listing and show a sale that fell through. Listing history starts on 28 December 2026. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -362,7 +362,7 @@
       "get": {
         "operationId": "list_listing_changes",
         "summary": "Listing Changes",
-        "description": "Gives each change of a listing after a day or after a cursor, oldest first. `change` says what happened: `new` is a new listing, `price` a new price, `going` a listing that is now under offer, agreed, sold or let, `back` one that is on offer again, and `gone` one that the agent has taken down. `previous_price_gbp` and `previous_status` give the price and the status before. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each change of a listing after a day or after a cursor, oldest first. `change` says what happened: `new` is a new listing, `price` a new price, `going` a listing that is now under offer, agreed, sold or let, `back` one that is on offer again, and `gone` one that the agent has taken down. `previous_price_gbp` and `previous_status` give the price and the status before. Listing history starts on 28 December 2026. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
