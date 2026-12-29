@@ -1632,7 +1632,7 @@
               "integer",
               "null"
             ],
-            "description": "The council tax of the home for one year, in pounds.",
+            "description": "The council tax of the home for one year, in pounds. In Northern Ireland, its domestic rates for one year.",
             "examples": [
               1784
             ]
