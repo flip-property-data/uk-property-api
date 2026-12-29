@@ -20,7 +20,7 @@
       "get": {
         "operationId": "list_listings",
         "summary": "Listings",
-        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. A listing that the agent has taken down is `gone`, and here only its `id` or its `url` gives it. `list_listing_changes` gives the change when a listing goes. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. A listing that the agent has taken down is `gone`. Only its `id` or its `url` gives it here, as for a listing that Flip has not found for 7 days. `list_listing_changes` gives the change when a listing goes. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
