@@ -1452,7 +1452,7 @@
               "gone",
               null
             ],
-            "description": "What happened to the home when this version began. `new`: the agent started to offer it. `price`: the agent asks a different price. `going`: it is under offer, sold STC, sold, let agreed or let. `back`: the agent offers it again. `gone`: the agent took it down. Empty when the home was already on offer when Flip first read it, so Flip can't say when it came.",
+            "description": "What happened to the home when this version began. `new`: the agent started to offer it. `price`: the agent asks a different price. `going`: it is under offer, sold STC, sold, let agreed or let. `back`: the agent offers it again. `gone`: the agent took it down. Empty when the home was on offer before listing history started on 28 December 2026, or already when Flip first read it, so Flip can't say when it came.",
             "examples": [
               "price"
             ]
