@@ -1359,7 +1359,7 @@
               "string",
               "null"
             ],
-            "description": "The postcode, as the agent gives it: a full postcode, or its first half.",
+            "description": "The postcode: a full postcode, or only its first half where the full one is not known.",
             "examples": [
               "LS6 2AB"
             ]
@@ -1369,7 +1369,7 @@
               "number",
               "null"
             ],
-            "description": "The latitude of the map pin that the agent gives.",
+            "description": "The latitude of the map pin: the one that the agent gives, or the centre of the postcode.",
             "examples": [
               53.8194
             ]
@@ -1379,7 +1379,7 @@
               "number",
               "null"
             ],
-            "description": "The longitude of the map pin that the agent gives.",
+            "description": "The longitude of the map pin: the one that the agent gives, or the centre of the postcode.",
             "examples": [
               -1.5716
             ]
