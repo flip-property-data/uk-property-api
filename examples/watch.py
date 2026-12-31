@@ -21,6 +21,8 @@ def happened(row):
     change, before = row["change"], row["previous_price_gbp"]
     if change == "new":
         return "New"
+    if change == "found":
+        return "Already listed"
     if change == "back":
         return "Back on the market"
     if change != "price":
