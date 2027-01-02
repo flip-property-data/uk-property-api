@@ -3,7 +3,7 @@
   "info": {
     "title": "Flip Property Data",
     "version": "6.0.0",
-    "description": "Flip gives UK property data as rows of two tables, refreshed daily. The listings are homes for sale, to rent and at auction, directly from the estate agents and auctioneers. A home record gives the address of a home, its UPRN, council, council tax band and yearly charge, energy rating and sales. Each change makes a new version of a row. A row costs 1 credit, which is £0.001, or less with a larger top-up. A count costs 1 credit, an answer with no row costs 1 credit, and a problem costs nothing. The same call sent again is charged again. Each answer gives its `answer_id`, the credits that it cost and the credits in the wallet. An MCP client gets the same rows from the MCP server at `https://api.flipproperty.uk/mcp`.\n\nRate limits: an account can have 4 calls in progress at the same time, and can make 60 free calls per minute. All the keys and connections of the account count together. A free call is one that costs nothing: `get_wallet`, `get_file` or a call that ends in a problem. A call that costs credits has no limit per minute. A call above a limit gets `too_many_requests`, status 429, and `Retry-After` gives the seconds to wait."
+    "description": "Flip gives UK property data as rows of two tables, refreshed daily. The listings are homes for sale, to rent and at auction, directly from the estate agents and auctioneers. A home record gives the address of a home, its UPRN, council, council tax band and yearly charge, energy rating and sales. A new price or status makes a new version of a listing, and a change such as a new sale or band makes a new version of a home record. A row costs 1 credit, which is £0.001, or less with a larger top-up. A count costs 1 credit, an answer with no row costs 1 credit, and a problem costs nothing. The same call sent again is charged again. Each answer gives its `answer_id`, the credits that it cost and the credits in the wallet. An MCP client gets the same rows from the MCP server at `https://api.flipproperty.uk/mcp`.\n\nRate limits: an account can have 4 calls in progress at the same time, and can make 60 free calls per minute. All the keys and connections of the account count together. A free call is one that costs nothing: `get_wallet`, `get_file` or a call that ends in a problem. A call that costs credits has no limit per minute. A call above a limit gets `too_many_requests`, status 429, and `Retry-After` gives the seconds to wait."
   },
   "servers": [
     {
@@ -20,7 +20,7 @@
       "get": {
         "operationId": "list_listings",
         "summary": "Listings",
-        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `status`, `property_type`, the bedroom filters and the price filters work with `district`. `status` also works with `type`. A listing that the agent has taken down is `gone`. Only its `id` or its `url` gives it here, as for a listing that Flip has not found for 7 days. `list_listing_changes` gives the change when a listing goes. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives the current version of each listing that fits: homes for sale, to rent and at auction across the UK, directly from the estate agents and auctioneers. A call needs one lead filter: `district`, `type`, `url` or `id`. `district` also takes `type`, `status`, `property_type`, the bedroom filters and the price filters. `type` also takes `status`. A listing that the agent has taken down is `gone`. Only `id` or `url` gives a `gone` listing, or one that Flip hasn't found for 7 days. `list_listing_changes` gives the change when a listing goes. A row costs 1 credit, and so does a count of the rows that fit (`limit` 0) or an answer with no rows.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -275,7 +275,7 @@
       "get": {
         "operationId": "list_listing_versions",
         "summary": "Listing Versions",
-        "description": "Gives each version of one listing, oldest first. A new price or a new status makes a new version, and `change` says which, so the versions give the price history of the listing and show a sale that fell through. Listing history starts on 28 December 2026. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each version of one listing, oldest first. A new price or status makes a version, and `change` says which, so the versions give the listing's price history and show a sale that fell through. Listing history starts on 28 December 2026. A row costs 1 credit, and so does a count of the rows that fit (`limit` 0) or an answer with no rows.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -362,7 +362,7 @@
       "get": {
         "operationId": "list_listing_changes",
         "summary": "Listing Changes",
-        "description": "Gives each change of a listing after a day or after a cursor, oldest first. `change` says what happened: `new` is a new listing, `found` a listing that was already on the agent's website when Flip first read it, `price` a new price, `going` a listing that is now under offer, agreed, sold or let, `back` one that is on offer again, and `gone` one that the agent has taken down. `previous_price_gbp` and `previous_status` give the price and the status before. Listing history starts on 28 December 2026. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each change of a listing after a day or a cursor, oldest first. `change` says what happened: `new` is a new listing, `found` one that was already on the agent's website when Flip first read it, `price` a new price, `going` one that's now under offer, agreed, sold or let, `back` one that's on offer again, and `gone` one that the agent took down. `previous_price_gbp` and `previous_status` give the price and the status before. Listing history starts on 28 December 2026. To keep a copy current, send `since` once, then each `next_cursor` as `cursor`. `district` keeps to one postcode district. A row costs 1 credit, and so does a count (`limit` 0) or a call that finds no new row.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -380,7 +380,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
-            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list. Send `since` or `cursor`.",
+            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list or a file. Send `since` or `cursor`.",
             "schema": {
               "type": "string",
               "maxLength": 500
@@ -460,7 +460,7 @@
       "get": {
         "operationId": "list_homes",
         "summary": "Homes",
-        "description": "Gives the current record of each home that fits: its address, UPRN, council, council tax band and yearly charge, energy rating and sales. A call needs one lead filter: `postcode`, `district`, `council`, `uprn` or `id`. `number_or_name` works with `postcode`. `council_tax_band` and `energy_rating` work with `postcode` and with `district`. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives the current record of each home that fits: its address, UPRN, council, council tax band and yearly charge, energy rating and sales. A call needs one lead filter: `postcode`, `district`, `council`, `uprn` or `id`. `postcode` also takes `number_or_name`. `postcode` and `district` also take `council_tax_band` and `energy_rating`. A row costs 1 credit, and so does a count of the rows that fit (`limit` 0) or an answer with no rows.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -679,7 +679,7 @@
       "get": {
         "operationId": "list_home_versions",
         "summary": "Home Versions",
-        "description": "Gives each version of one home record, oldest first. Each change of a home record, such as a new sale, a new council tax band or the charge of a new tax year, made a new version. Each row costs 1 credit, and an answer with no row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each version of one home record, oldest first. A change such as a new sale, a new council tax band or the charge of a new tax year makes a version. A row costs 1 credit, and so does a count of the rows that fit (`limit` 0) or an answer with no rows.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -766,7 +766,7 @@
       "get": {
         "operationId": "list_home_changes",
         "summary": "Home Changes",
-        "description": "Gives each home row that Flip wrote after a day or after a cursor, oldest first: a new home record, a new sale, a new council tax band or charge, a new energy rating, a record that ended because the home has another. Send `since` one time, then send each `next_cursor` as `cursor`, to keep a copy current. `district` keeps the rows of one postcode district. Each row costs 1 credit, and a call that finds no new row costs 1 credit. `limit` 0 is a count: it gives `matched` with no rows and costs 1 credit.",
+        "description": "Gives each home row that Flip wrote after a day or a cursor, oldest first, such as a new home record, a new sale, council tax band, charge or energy rating, or a record that ended. To keep a copy current, send `since` once, then each `next_cursor` as `cursor`. `district` keeps to one postcode district. A row costs 1 credit, and so does a count (`limit` 0) or a call that finds no new row.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -784,7 +784,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
-            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list. Send `since` or `cursor`.",
+            "description": "The `next_cursor` of the call before, or the `changes_cursor` of a list or a file. Send `since` or `cursor`.",
             "schema": {
               "type": "string",
               "maxLength": 500
@@ -864,7 +864,7 @@
       "get": {
         "operationId": "get_wallet",
         "summary": "Wallet",
-        "description": "Gives the credits in the wallet and the day when each lot expires, the last day of the trial, the daily cap of this key or connection and what is left of it, the usage of each day, and the address of the Bulk page, where a person orders a file. Free.",
+        "description": "Gives the credits in the wallet and when each lot expires, the last day of the trial, the daily cap and today's spend of each key and connection, the usage of the last 7 days, and the address of the Bulk page, where a person orders a file. Free.",
         "x-flip-mcp-tool": true,
         "parameters": [
           {
@@ -916,7 +916,7 @@
       "post": {
         "operationId": "make_file",
         "summary": "Make File",
-        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row for each line, in the row shape of the API. With `since` or `cursor`, the file has each row that Flip wrote after that day or that cursor, oldest first. With no `since` and no `cursor`, the file has the current rows that fit the filters, and a lead filter is not necessary. It leaves out the listings that are `gone`: the agent has taken them down. Each row costs 1 credit, charged when the file is ready, and bought credits pay for a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file that waits or is made at one time.",
+        "description": "Orders a file of the rows of one table, as gzip JSON Lines: one row a line, in the row shape of the API. With no `since` and no `cursor`, the file has the current rows that fit the filters, and needs no lead filter. It leaves out a listing that is `gone` or that Flip hasn't found for 7 days. With `since` or `cursor`, the file has the rows that the changes call of the table gives from that day or after that cursor, and `district` is the only filter. A row costs 1 credit, charged when the file is ready. Trial credits don't cover a file. `max_credits` is the most that the file can cost. `max_credits` 0 is a count: Flip makes no file, gives the number of rows in `credits_needed` and charges 1 credit. An account has one file waiting or being made at a time.",
         "x-flip-mcp-tool": false,
         "parameters": [
           {
@@ -959,7 +959,7 @@
                   "cursor": {
                     "type": "string",
                     "maxLength": 500,
-                    "description": "A `next_cursor` or a `changes_cursor`. The file has each row that Flip wrote after it."
+                    "description": "The `next_cursor` of a changes call or a `changes_cursor`, of the same table. The file has the changes after it."
                   },
                   "district": {
                     "type": "string",
@@ -1115,7 +1115,7 @@
       "get": {
         "operationId": "get_file",
         "summary": "File",
-        "description": "Gives the state of a file: `waiting`, `making`, `ready` or `failed`. A ready file has its number of rows, its size, the time when Flip deletes it, the address of its rows and a `changes_cursor`: the changes after that cursor give each row that Flip wrote after the file. A failed file has its problem. Flip deletes a ready file 3 days after it became ready, and a file that Flip deleted is not found. Free.",
+        "description": "Gives the state of a file: `waiting`, `making`, `ready` or `failed`. A ready file has the address of its rows, and a `changes_cursor` for the changes after it. A failed file has its problem. Flip deletes a file 3 days after it became ready or failed, and it's then not found. Free.",
         "x-flip-mcp-tool": false,
         "parameters": [
           {
@@ -1246,7 +1246,7 @@
           },
           "version": {
             "type": "integer",
-            "description": "The number of the version. The first version is 1, and each change of the price or the status gives the next version a higher number. A number can be skipped.",
+            "description": "The number of the version. The first is 1, and each new price or status gives a higher number. A number can be skipped.",
             "examples": [
               3
             ]
@@ -1402,7 +1402,7 @@
               "offers_over",
               null
             ],
-            "description": "The kind of price.",
+            "description": "The kind of price. An auction lot has `guide`. Null for a rent listing.",
             "examples": [
               "offers_over"
             ]
@@ -1419,14 +1419,14 @@
               "let",
               "gone"
             ],
-            "description": "The status of the listing. A listing that the agent no longer shows has the status gone.",
+            "description": "The status of the listing. A listing that the agent no longer shows is `gone`.",
             "examples": [
               "for_sale"
             ]
           },
           "land_tax_gbp": {
             "type": "integer",
-            "description": "The land tax on the price, in pounds, at the standard rate of the nation of the home. For a rent listing, the value is 0.",
+            "description": "The land tax on the price, in pounds, at the standard rate of the home's nation. 0 for a rent listing.",
             "examples": [
               2500
             ]
@@ -1453,7 +1453,7 @@
               "gone",
               null
             ],
-            "description": "What happened to the home when this version began. `new`: the agent started to offer it. `found`: the listing was already on the agent's website when Flip first read it, so Flip can't say when it came. `price`: the agent asks a different price. `going`: it is under offer, sold STC, sold, let agreed or let. `back`: the agent offers it again. `gone`: the agent took it down. Empty when the home was on offer before listing history started on 28 December 2026.",
+            "description": "What happened when this version began. `new`: the agent started to offer the home. `found`: it was already on the agent's website when Flip first read it. `price`: a new price. `going`: under offer, sold STC, sold, let agreed or let. `back`: on offer again. `gone`: the agent took it down. Null on a listing that Flip held before listing history started on 28 December 2026, and on a version that Flip put back to the price and status of the one before.",
             "examples": [
               "price"
             ]
@@ -1463,7 +1463,7 @@
               "integer",
               "null"
             ],
-            "description": "The price of the version before, in pounds. Empty when `change` is empty, `new` or `found`.",
+            "description": "The price of the version before, in pounds. Null when `change` is null, `new` or `found`.",
             "examples": [
               260000
             ]
@@ -1484,7 +1484,7 @@
               "gone",
               null
             ],
-            "description": "The status of the version before. Empty when `change` is empty, `new` or `found`.",
+            "description": "The status of the version before. Null when `change` is null, `new` or `found`.",
             "examples": [
               "for_sale"
             ]
@@ -1538,7 +1538,7 @@
           },
           "version": {
             "type": "integer",
-            "description": "The number of the version. The first version is 1, and each change adds 1.",
+            "description": "The number of the version. The first is 1, and each new version adds 1.",
             "examples": [
               2
             ]
@@ -1686,7 +1686,7 @@
                   "enum": [
                     "additional"
                   ],
-                  "description": "Given only for a sale that the official record marks as additional: a repossession, a buy-to-let with a mortgage, or a buyer that is a company. An ordinary sale has no `kind`, and neither has a sale in Scotland.",
+                  "description": "Only on a sale that the official record marks as additional: a repossession, a buy-to-let with a mortgage, or a company buyer. No sale in Scotland has it.",
                   "examples": [
                     "additional"
                   ]
@@ -1768,7 +1768,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -1802,7 +1802,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -1812,14 +1812,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -1886,7 +1886,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -1920,7 +1920,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -1930,14 +1930,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -2004,7 +2004,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -2038,7 +2038,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -2048,14 +2048,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -2122,7 +2122,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -2156,7 +2156,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -2166,14 +2166,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -2240,7 +2240,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -2274,7 +2274,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -2284,14 +2284,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -2358,7 +2358,7 @@
               "integer",
               "null"
             ],
-            "description": "The number of rows that fit, counted to 10,000. A list gives it on a call with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
+            "description": "The number of rows that fit, counted to 10,000. A list or a versions call gives it with no `cursor`, and each call gives it with `limit` 0. Null on other calls.",
             "examples": [
               312
             ]
@@ -2392,7 +2392,7 @@
               "string",
               "null"
             ],
-            "description": "Send it as `cursor` for the next rows. A list gives it while `more` is true. A changes call always gives it, and it does not expire.",
+            "description": "Send it as `cursor` for the next rows. A changes call always gives it, and it doesn't expire. Other calls give it while `more` is true.",
             "examples": [
               "B8Touf_xWgOqeGABGNMNZkAf5rVFke1I-_cXMruPWp5sqIIvWrFkdCSCvoynAbzlK0AMAkcwkIWcWV8g5O8z7H98z2-DL2Ut2ryvUx4nnT6Q"
             ]
@@ -2402,14 +2402,14 @@
               "string",
               "null"
             ],
-            "description": "A list gives it. Send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the list started. Null on other calls.",
+            "description": "A list gives it. Send it as `cursor` to a changes call for the changes after the list started. Null on other calls.",
             "examples": [
               "deS5z2-fR4CveK3gZ1ajl_WSCLrzWOA7vcjAC_QseH3FWLVbculoZQ"
             ]
           },
           "rows": {
             "type": "array",
-            "description": "The rows. A row has one key for each column, and an empty column is null.",
+            "description": "The rows. A row has one key for each column given, and a column with no value is null.",
             "examples": [
               []
             ],
@@ -2506,7 +2506,7 @@
               "null"
             ],
             "format": "date",
-            "description": "The last day of the trial. Null when the wallet has no trial credits."
+            "description": "The last day of the trial. Null when the account isn't on a trial."
           },
           "key_daily_credit_cap": {
             "type": [
@@ -2809,7 +2809,7 @@
               "integer",
               "null"
             ],
-            "description": "The credits that the file cost: 1 for each row. Null until the file is ready.",
+            "description": "The credits that the file cost: 1 for each row, and 1 for a file with no rows. Null until the file is ready.",
             "examples": [
               584213
             ]
@@ -2830,7 +2830,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "The time when the file became ready.",
+            "description": "The time when the file became ready. Null until then.",
             "examples": [
               "2026-12-22T10:09:53Z"
             ]
@@ -2861,7 +2861,7 @@
               "string",
               "null"
             ],
-            "description": "For a ready file: send it as `cursor` to a changes call, and the changes give each row that Flip wrote after the file.",
+            "description": "For a ready file: send it as `cursor` to a changes call for the changes after the file.",
             "examples": [
               "YOlCOlCIlIDVR7ZREK_pvAjVyXnIvGB7Gpq_2R4cl1I1Kc5MXRXgWu4"
             ]
@@ -3079,7 +3079,7 @@
             "type": "https://flipproperty.uk/problems/invalid_request",
             "status": 400,
             "title": "Incorrect request",
-            "detail": "A list of listings needs one lead filter: `id`, `url`, `district`, `type`.",
+            "detail": "A list of listings needs one lead filter: `district`, `type`, `url` or `id`.",
             "kind": "invalid_request",
             "field": null,
             "fix": "change_input",
